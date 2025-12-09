@@ -1,0 +1,2256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AnuLadiesPG - Safe & Comfortable Ladies PG Accommodation</title>
+    <meta name="description" content="AnuLadiesPG offers safe, secure, and comfortable paying guest accommodation for female students and working women. 24/7 security, free Wi-Fi, and all modern amenities.">
+    <meta name="keywords" content="ladies PG, paying guest, women accommodation, female hostel, student housing, working women PG">
+    
+    <style>
+        /* ========== CSS Reset & Variables ========== */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #be185d;
+            --primary-light: #f9a8d4;
+            --primary-dark: #9d174d;
+            --accent: #7c3aed;
+            --accent-light: #c4b5fd;
+            --background: #fffbfc;
+            --foreground: #1f1f1f;
+            --muted: #f5f5f5;
+            --muted-foreground: #737373;
+            --card: #ffffff;
+            --border: #e5e5e5;
+            --rose-light: #fce7f3;
+            --lavender-light: #ede9fe;
+            --gradient-primary: linear-gradient(135deg, #be185d 0%, #7c3aed 100%);
+            --gradient-soft: linear-gradient(135deg, #fce7f3 0%, #ede9fe 100%);
+            --shadow-soft: 0 4px 20px rgba(190, 24, 93, 0.1);
+            --shadow-card: 0 10px 40px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s ease;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--background);
+            color: var(--foreground);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section {
+            padding: 80px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto 50px;
+        }
+
+        .section-badge {
+            display: inline-block;
+            padding: 6px 16px;
+            background: var(--lavender-light);
+            color: var(--accent);
+            border-radius: 20px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            margin-bottom: 16px;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: var(--foreground);
+        }
+
+        .section-title span {
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-subtitle {
+            color: var(--muted-foreground);
+            font-size: 1.125rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-weight: 500;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: var(--gradient-primary);
+            color: white;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(190, 24, 93, 0.25);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--foreground);
+            border: 2px solid var(--border);
+        }
+
+        .btn-outline:hover {
+            background: var(--muted);
+            border-color: var(--primary);
+        }
+
+        /* ========== Header ========== */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(255, 251, 252, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            transition: var(--transition);
+        }
+
+        .header.scrolled {
+            box-shadow: var(--shadow-soft);
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 70px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--gradient-primary);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .logo-text span {
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-link {
+            padding: 8px 16px;
+            color: var(--muted-foreground);
+            font-weight: 500;
+            border-radius: 8px;
+            transition: var(--transition);
+        }
+
+        .nav-link:hover {
+            color: var(--primary);
+            background: var(--rose-light);
+        }
+
+        .header-cta {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .header-phone {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: var(--foreground);
+            border-radius: 2px;
+            transition: var(--transition);
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(7px, -6px);
+        }
+
+        /* ========== Hero Section ========== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 70px;
+            background: var(--gradient-soft);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(190, 24, 93, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -10%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(124, 58, 237, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-text h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .hero-text h1 span {
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: var(--muted-foreground);
+            margin-bottom: 32px;
+            max-width: 500px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 40px;
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 1px solid var(--border);
+        }
+
+        .stat-item h3 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .stat-item p {
+            color: var(--muted-foreground);
+            font-size: 0.875rem;
+        }
+
+        .hero-image {
+            position: relative;
+        }
+
+        .hero-image-main {
+            width: 100%;
+            height: 500px;
+            background: var(--gradient-primary);
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 600;
+            box-shadow: var(--shadow-card);
+        }
+
+        .hero-badge {
+            position: absolute;
+            bottom: -20px;
+            left: -20px;
+            background: white;
+            padding: 16px 24px;
+            border-radius: 16px;
+            box-shadow: var(--shadow-card);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .hero-badge-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--rose-light);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 1.5rem;
+        }
+
+        .hero-badge-text h4 {
+            font-weight: 600;
+        }
+
+        .hero-badge-text p {
+            font-size: 0.875rem;
+            color: var(--muted-foreground);
+        }
+
+        /* ========== About Section ========== */
+        .about {
+            background: white;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-image {
+            position: relative;
+        }
+
+        .about-image-main {
+            width: 100%;
+            height: 450px;
+            background: var(--gradient-soft);
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+
+        .about-image-accent {
+            position: absolute;
+            bottom: -30px;
+            right: -30px;
+            width: 200px;
+            height: 200px;
+            background: var(--gradient-primary);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+            font-weight: 700;
+            box-shadow: var(--shadow-card);
+        }
+
+        .about-image-accent span {
+            font-size: 1rem;
+            font-weight: 400;
+            display: block;
+        }
+
+        .about-text h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .about-text h2 span {
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .about-text p {
+            color: var(--muted-foreground);
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+
+        .about-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-top: 30px;
+        }
+
+        .about-feature {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            background: var(--muted);
+            border-radius: 12px;
+        }
+
+        .about-feature-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--rose-light);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+        }
+
+        /* ========== Rooms Section ========== */
+        .rooms {
+            background: var(--gradient-soft);
+        }
+
+        .rooms-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+
+        .room-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow-card);
+            transition: var(--transition);
+        }
+
+        .room-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .room-image {
+            height: 180px;
+            background: var(--gradient-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+            font-weight: 700;
+            position: relative;
+        }
+
+        .room-badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: white;
+            color: var(--primary);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .room-content {
+            padding: 24px;
+        }
+
+        .room-content h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .room-content p {
+            color: var(--muted-foreground);
+            font-size: 0.9rem;
+            margin-bottom: 16px;
+        }
+
+        .room-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .room-feature {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 0.8rem;
+            color: var(--muted-foreground);
+        }
+
+        .room-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 16px;
+            border-top: 1px solid var(--border);
+        }
+
+        .room-price {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .room-price span {
+            font-size: 0.875rem;
+            font-weight: 400;
+            color: var(--muted-foreground);
+        }
+
+        /* ========== Amenities Section ========== */
+        .amenities {
+            background: white;
+        }
+
+        .amenities-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+
+        .amenity-card {
+            padding: 30px;
+            background: var(--muted);
+            border-radius: 20px;
+            text-align: center;
+            transition: var(--transition);
+            border: 2px solid transparent;
+        }
+
+        .amenity-card:hover {
+            background: white;
+            border-color: var(--primary-light);
+            box-shadow: var(--shadow-card);
+            transform: translateY(-5px);
+        }
+
+        .amenity-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--gradient-soft);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+            font-size: 1.5rem;
+            color: var(--primary);
+            transition: var(--transition);
+        }
+
+        .amenity-card:hover .amenity-icon {
+            transform: scale(1.1);
+            background: var(--gradient-primary);
+            color: white;
+        }
+
+        .amenity-card h3 {
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .amenity-card p {
+            font-size: 0.875rem;
+            color: var(--muted-foreground);
+        }
+
+        .amenities-banner {
+            margin-top: 50px;
+            padding: 40px;
+            background: var(--gradient-soft);
+            border-radius: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .amenities-banner h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .amenities-banner p {
+            color: var(--muted-foreground);
+        }
+
+        /* ========== Security Section ========== */
+        .security {
+            background: var(--gradient-soft);
+        }
+
+        .security-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .security-text h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .security-text h2 span {
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .security-text > p {
+            color: var(--muted-foreground);
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+        }
+
+        .security-features {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .security-feature {
+            display: flex;
+            gap: 16px;
+            padding: 20px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: var(--shadow-soft);
+            transition: var(--transition);
+        }
+
+        .security-feature:hover {
+            transform: translateX(10px);
+        }
+
+        .security-feature-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--gradient-primary);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.25rem;
+            flex-shrink: 0;
+        }
+
+        .security-feature h4 {
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .security-feature p {
+            font-size: 0.9rem;
+            color: var(--muted-foreground);
+        }
+
+        .security-image {
+            position: relative;
+        }
+
+        .security-image-main {
+            width: 100%;
+            height: 450px;
+            background: var(--gradient-primary);
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 4rem;
+        }
+
+        .security-badge {
+            position: absolute;
+            top: 20px;
+            left: -20px;
+            background: white;
+            padding: 16px 24px;
+            border-radius: 16px;
+            box-shadow: var(--shadow-card);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .security-badge-icon {
+            width: 40px;
+            height: 40px;
+            background: #dcfce7;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #16a34a;
+        }
+
+        .security-badge span {
+            font-weight: 600;
+            color: #16a34a;
+        }
+
+        /* ========== Gallery Section ========== */
+        .gallery {
+            background: white;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .gallery-item {
+            position: relative;
+            height: 250px;
+            border-radius: 16px;
+            overflow: hidden;
+            cursor: pointer;
+            background: var(--gradient-soft);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .gallery-item:nth-child(1) {
+            grid-column: span 2;
+            grid-row: span 2;
+            height: 100%;
+        }
+
+        .gallery-item::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: var(--gradient-primary);
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover::before {
+            opacity: 0.7;
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        /* Lightbox */
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .lightbox.active {
+            display: flex;
+        }
+
+        .lightbox-content {
+            max-width: 800px;
+            max-height: 80vh;
+            background: var(--gradient-soft);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 60px;
+            color: var(--primary);
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: white;
+            font-size: 3rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .lightbox-close:hover {
+            color: var(--primary-light);
+        }
+
+        .lightbox-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+            padding: 20px;
+            transition: var(--transition);
+        }
+
+        .lightbox-nav:hover {
+            color: var(--primary-light);
+        }
+
+        .lightbox-prev {
+            left: 20px;
+        }
+
+        .lightbox-next {
+            right: 20px;
+        }
+
+        /* ========== Location Section ========== */
+        .location {
+            background: var(--gradient-soft);
+        }
+
+        .location-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+        }
+
+        .location-info h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .location-info h2 span {
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .location-info > p {
+            color: var(--muted-foreground);
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+        }
+
+        .location-details {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-bottom: 30px;
+        }
+
+        .location-detail {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .location-detail-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--rose-light);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            flex-shrink: 0;
+        }
+
+        .location-detail h4 {
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .location-detail p {
+            font-size: 0.9rem;
+            color: var(--muted-foreground);
+        }
+
+        .nearby-places h4 {
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .nearby-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .nearby-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px;
+            background: white;
+            border-radius: 10px;
+            font-size: 0.9rem;
+        }
+
+        .nearby-item span:first-child {
+            color: var(--primary);
+        }
+
+        .location-map {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow-card);
+        }
+
+        .location-map iframe {
+            width: 100%;
+            height: 450px;
+            border: none;
+        }
+
+        /* ========== Contact Section ========== */
+        .contact {
+            background: white;
+        }
+
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 60px;
+        }
+
+        .contact-info h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .contact-info h2 span {
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .contact-info > p {
+            color: var(--muted-foreground);
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+        }
+
+        .contact-methods {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .contact-method {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 20px;
+            background: var(--muted);
+            border-radius: 16px;
+            transition: var(--transition);
+        }
+
+        .contact-method:hover {
+            background: var(--rose-light);
+        }
+
+        .contact-method-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--gradient-primary);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.25rem;
+        }
+
+        .contact-method h4 {
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .contact-method p {
+            color: var(--muted-foreground);
+        }
+
+        .contact-form-wrapper {
+            background: var(--gradient-soft);
+            padding: 40px;
+            border-radius: 24px;
+        }
+
+        .contact-form-wrapper h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 24px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: var(--transition);
+            background: white;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-error {
+            color: #dc2626;
+            font-size: 0.875rem;
+            margin-top: 4px;
+            display: none;
+        }
+
+        .form-success {
+            background: #dcfce7;
+            color: #16a34a;
+            padding: 16px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            display: none;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* ========== Footer ========== */
+        .footer {
+            background: var(--foreground);
+            color: white;
+            padding: 60px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-brand .logo {
+            margin-bottom: 16px;
+        }
+
+        .footer-brand .logo-icon {
+            background: white;
+            color: var(--primary);
+        }
+
+        .footer-brand .logo-text {
+            color: white;
+        }
+
+        .footer-brand .logo-text span {
+            background: linear-gradient(135deg, var(--primary-light), var(--accent-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .footer-brand p {
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 20px;
+            max-width: 300px;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 12px;
+        }
+
+        .footer-social a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .footer-social a:hover {
+            background: var(--primary);
+        }
+
+        .footer-column h4 {
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        .footer-column ul {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .footer-column a {
+            color: rgba(255, 255, 255, 0.7);
+            transition: var(--transition);
+        }
+
+        .footer-column a:hover {
+            color: var(--primary-light);
+        }
+
+        .footer-bottom {
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+        }
+
+        /* ========== Mobile Navigation ========== */
+        .mobile-nav {
+            position: fixed;
+            top: 70px;
+            left: 0;
+            right: 0;
+            background: white;
+            padding: 20px;
+            box-shadow: var(--shadow-card);
+            transform: translateY(-100%);
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            z-index: 999;
+        }
+
+        .mobile-nav.active {
+            transform: translateY(0);
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .mobile-nav .nav-link {
+            display: block;
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .mobile-nav .btn {
+            width: 100%;
+            margin-top: 16px;
+        }
+
+        /* ========== Responsive Styles ========== */
+        @media (max-width: 1024px) {
+            .rooms-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .amenities-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .gallery-item:nth-child(1) {
+                grid-column: span 2;
+                grid-row: span 1;
+                height: 250px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .section {
+                padding: 60px 0;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .nav, .header-cta {
+                display: none;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-subtitle {
+                margin: 0 auto 32px;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .hero-stats {
+                justify-content: center;
+            }
+
+            .hero-image {
+                order: -1;
+            }
+
+            .hero-image-main {
+                height: 300px;
+            }
+
+            .hero-badge {
+                bottom: -10px;
+                left: 50%;
+                transform: translateX(-50%);
+            }
+
+            .about-content,
+            .security-content,
+            .location-content,
+            .contact-content {
+                grid-template-columns: 1fr;
+            }
+
+            .about-image-accent {
+                width: 120px;
+                height: 120px;
+                font-size: 2rem;
+                bottom: -15px;
+                right: -15px;
+            }
+
+            .rooms-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .amenities-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .amenities-banner {
+                flex-direction: column;
+                text-align: center;
+                gap: 20px;
+            }
+
+            .security-image {
+                order: -1;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-item:nth-child(1) {
+                grid-column: span 1;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .footer-brand {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .footer-social {
+                justify-content: center;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 10px;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-text h1 {
+                font-size: 2rem;
+            }
+
+            .hero-stats {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .about-features {
+                grid-template-columns: 1fr;
+            }
+
+            .nearby-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-form-wrapper {
+                padding: 24px;
+            }
+        }
+
+        /* ========== Animations ========== */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-in {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        .animate-delay-1 { animation-delay: 0.1s; }
+        .animate-delay-2 { animation-delay: 0.2s; }
+        .animate-delay-3 { animation-delay: 0.3s; }
+        .animate-delay-4 { animation-delay: 0.4s; }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="#" class="logo">
+                    <div class="logo-icon">A</div>
+                    <div class="logo-text">Anu<span>LadiesPG</span></div>
+                </a>
+
+                <nav class="nav">
+                    <a href="#home" class="nav-link">Home</a>
+                    <a href="#about" class="nav-link">About</a>
+                    <a href="#rooms" class="nav-link">Rooms</a>
+                    <a href="#amenities" class="nav-link">Amenities</a>
+                    <a href="#security" class="nav-link">Security</a>
+                    <a href="#gallery" class="nav-link">Gallery</a>
+                    <a href="#location" class="nav-link">Location</a>
+                    <a href="#contact" class="nav-link">Contact</a>
+                </nav>
+
+                <div class="header-cta">
+                    <a href="tel:+919876543210" class="header-phone">
+                        📞 +91 98765 43210
+                    </a>
+                </div>
+
+                <div class="hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation -->
+        <div class="mobile-nav" id="mobileNav">
+            <a href="#home" class="nav-link">Home</a>
+            <a href="#about" class="nav-link">About</a>
+            <a href="#rooms" class="nav-link">Rooms</a>
+            <a href="#amenities" class="nav-link">Amenities</a>
+            <a href="#security" class="nav-link">Security</a>
+            <a href="#gallery" class="nav-link">Gallery</a>
+            <a href="#location" class="nav-link">Location</a>
+            <a href="#contact" class="nav-link">Contact</a>
+            <a href="tel:+919876543210" class="btn btn-primary">📞 Call Now</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>Safe & Comfortable <span>Ladies PG</span> – AnuLadiesPG</h1>
+                    <p class="hero-subtitle">
+                        Spacious rooms, 24x7 security, and all essential amenities for female students and working women in a peaceful, green environment.
+                    </p>
+                    <div class="hero-buttons">
+                        <a href="tel:+919876543210" class="btn btn-primary">
+                            📞 Call Now
+                        </a>
+                        <a href="#contact" class="btn btn-outline">
+                            📅 Book a Visit
+                        </a>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <h3>50+</h3>
+                            <p>Happy Residents</p>
+                        </div>
+                        <div class="stat-item">
+                            <h3>4.9</h3>
+                            <p>Rating</p>
+                        </div>
+                        <div class="stat-item">
+                            <h3>24/7</h3>
+                            <p>Security</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <div class="hero-image-main">
+                        🏠 PG Image
+                    </div>
+                    <div class="hero-badge">
+                        <div class="hero-badge-icon">🛡️</div>
+                        <div class="hero-badge-text">
+                            <h4>Ladies Only</h4>
+                            <p>Safe & Secure</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about section" id="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-image">
+                    <div class="about-image-main">🌿 Peaceful Environment</div>
+                    <div class="about-image-accent">
+                        5+<span>Years</span>
+                    </div>
+                </div>
+                <div class="about-text">
+                    <span class="section-badge">About Us</span>
+                    <h2>Welcome to <span>AnuLadiesPG</span></h2>
+                    <p>
+                        AnuLadiesPG is a premier ladies-only paying guest accommodation designed specifically for female students and working professionals. Located in a peaceful residential area with beautiful greenery and pleasant weather, we provide a home away from home.
+                    </p>
+                    <p>
+                        Our PG offers modern amenities, round-the-clock security, and a supportive community environment. We understand the needs of young women and ensure their comfort, safety, and convenience at every step.
+                    </p>
+                    <div class="about-features">
+                        <div class="about-feature">
+                            <div class="about-feature-icon">👩</div>
+                            <span>Ladies Only</span>
+                        </div>
+                        <div class="about-feature">
+                            <div class="about-feature-icon">🌳</div>
+                            <span>Peaceful Area</span>
+                        </div>
+                        <div class="about-feature">
+                            <div class="about-feature-icon">🛡️</div>
+                            <span>24/7 Security</span>
+                        </div>
+                        <div class="about-feature">
+                            <div class="about-feature-icon">🏠</div>
+                            <span>Homely Food</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rooms Section -->
+    <section class="rooms section" id="rooms">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Our Rooms</span>
+                <h2 class="section-title">Room <span>Sharing Options</span></h2>
+                <p class="section-subtitle">Choose the perfect room that fits your comfort and budget</p>
+            </div>
+
+            <div class="rooms-grid">
+                <!-- 1-Sharing -->
+                <div class="room-card">
+                    <div class="room-image">
+                        1
+                        <span class="room-badge">Premium</span>
+                    </div>
+                    <div class="room-content">
+                        <h3>Single Sharing</h3>
+                        <p>Complete privacy with personal space for focused study and work.</p>
+                        <div class="room-features">
+                            <span class="room-feature">🛏️ Single Bed</span>
+                            <span class="room-feature">📚 Study Table</span>
+                            <span class="room-feature">🚿 Attached Bath</span>
+                        </div>
+                        <div class="room-footer">
+                            <div class="room-price">
+                                ₹12,000 <span>/month</span>
+                            </div>
+                            <a href="#contact" class="btn btn-primary" style="padding: 8px 16px; font-size: 0.875rem;">Enquire</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2-Sharing -->
+                <div class="room-card">
+                    <div class="room-image" style="background: linear-gradient(135deg, #7c3aed 0%, #a855f7 100%);">
+                        2
+                        <span class="room-badge">Popular</span>
+                    </div>
+                    <div class="room-content">
+                        <h3>Double Sharing</h3>
+                        <p>Comfortable sharing with one roommate for balanced privacy.</p>
+                        <div class="room-features">
+                            <span class="room-feature">🛏️ 2 Beds</span>
+                            <span class="room-feature">📚 Study Area</span>
+                            <span class="room-feature">💨 AC Available</span>
+                        </div>
+                        <div class="room-footer">
+                            <div class="room-price">
+                                ₹8,000 <span>/month</span>
+                            </div>
+                            <a href="#contact" class="btn btn-primary" style="padding: 8px 16px; font-size: 0.875rem;">Enquire</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3-Sharing -->
+                <div class="room-card">
+                    <div class="room-image" style="background: linear-gradient(135deg, #ec4899 0%, #f472b6 100%);">
+                        3
+                    </div>
+                    <div class="room-content">
+                        <h3>Triple Sharing</h3>
+                        <p>Spacious room shared with two roommates for affordability.</p>
+                        <div class="room-features">
+                            <span class="room-feature">🛏️ 3 Beds</span>
+                            <span class="room-feature">🪟 Ventilated</span>
+                            <span class="room-feature">💡 Well-lit</span>
+                        </div>
+                        <div class="room-footer">
+                            <div class="room-price">
+                                ₹6,000 <span>/month</span>
+                            </div>
+                            <a href="#contact" class="btn btn-primary" style="padding: 8px 16px; font-size: 0.875rem;">Enquire</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4-Sharing -->
+                <div class="room-card">
+                    <div class="room-image" style="background: linear-gradient(135deg, #14b8a6 0%, #2dd4bf 100%);">
+                        4
+                        <span class="room-badge">Value</span>
+                    </div>
+                    <div class="room-content">
+                        <h3>Four Sharing</h3>
+                        <p>Budget-friendly option with community living experience.</p>
+                        <div class="room-features">
+                            <span class="room-feature">🛏️ 4 Beds</span>
+                            <span class="room-feature">🧹 Daily Clean</span>
+                            <span class="room-feature">📶 Wi-Fi</span>
+                        </div>
+                        <div class="room-footer">
+                            <div class="room-price">
+                                ₹5,000 <span>/month</span>
+                            </div>
+                            <a href="#contact" class="btn btn-primary" style="padding: 8px 16px; font-size: 0.875rem;">Enquire</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Amenities Section -->
+    <section class="amenities section" id="amenities">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Amenities</span>
+                <h2 class="section-title">Everything You <span>Need</span></h2>
+                <p class="section-subtitle">Modern amenities designed for comfortable and convenient living</p>
+            </div>
+
+            <div class="amenities-grid">
+                <div class="amenity-card">
+                    <div class="amenity-icon">⚡</div>
+                    <h3>24x7 Electricity</h3>
+                    <p>Uninterrupted power supply with backup for all your needs</p>
+                </div>
+                <div class="amenity-card">
+                    <div class="amenity-icon">💧</div>
+                    <h3>24x7 Water Supply</h3>
+                    <p>Continuous water availability throughout the day</p>
+                </div>
+                <div class="amenity-card">
+                    <div class="amenity-icon">📶</div>
+                    <h3>Free Wi-Fi</h3>
+                    <p>High-speed internet connectivity available 24/7</p>
+                </div>
+                <div class="amenity-card">
+                    <div class="amenity-icon">🧺</div>
+                    <h3>Washing Machine</h3>
+                    <p>Shared washing machine facility for residents</p>
+                </div>
+                <div class="amenity-card">
+                    <div class="amenity-icon">🚿</div>
+                    <h3>Clean Washrooms</h3>
+                    <p>Well-maintained, hygienic washrooms cleaned daily</p>
+                </div>
+                <div class="amenity-card">
+                    <div class="amenity-icon">💨</div>
+                    <h3>Good Ventilation</h3>
+                    <p>Spacious rooms with excellent natural airflow</p>
+                </div>
+                <div class="amenity-card">
+                    <div class="amenity-icon">🌳</div>
+                    <h3>Peaceful Area</h3>
+                    <p>Calm surroundings with beautiful greenery and fresh air</p>
+                </div>
+                <div class="amenity-card">
+                    <div class="amenity-icon">✨</div>
+                    <h3>Daily Housekeeping</h3>
+                    <p>Regular cleaning services to maintain hygiene standards</p>
+                </div>
+            </div>
+
+            <div class="amenities-banner">
+                <div>
+                    <h3>Need more information?</h3>
+                    <p>Contact us to learn about all available amenities and services</p>
+                </div>
+                <a href="tel:+919876543210" class="btn btn-primary">📞 Contact Us</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Security Section -->
+    <section class="security section" id="security">
+        <div class="container">
+            <div class="security-content">
+                <div class="security-text">
+                    <span class="section-badge">Security</span>
+                    <h2>Your Safety is Our <span>Priority</span></h2>
+                    <p>We take your security seriously with advanced safety measures and round-the-clock surveillance.</p>
+                    
+                    <div class="security-features">
+                        <div class="security-feature">
+                            <div class="security-feature-icon">📹</div>
+                            <div>
+                                <h4>24/7 CCTV Surveillance</h4>
+                                <p>Complete coverage of all common areas and entry points with high-definition cameras monitored round the clock.</p>
+                            </div>
+                        </div>
+                        <div class="security-feature">
+                            <div class="security-feature-icon">🔐</div>
+                            <div>
+                                <h4>Biometric Access Control</h4>
+                                <p>State-of-the-art biometric system for entry and exit, ensuring only authorized residents can access the premises.</p>
+                            </div>
+                        </div>
+                        <div class="security-feature">
+                            <div class="security-feature-icon">👮</div>
+                            <div>
+                                <h4>Security Personnel</h4>
+                                <p>Trained security staff available 24/7 to ensure the safety and well-being of all residents.</p>
+                            </div>
+                        </div>
+                        <div class="security-feature">
+                            <div class="security-feature-icon">🚨</div>
+                            <div>
+                                <h4>Emergency Response</h4>
+                                <p>Quick emergency response system with direct connection to local authorities when needed.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="security-image">
+                    <div class="security-image-main">🛡️</div>
+                    <div class="security-badge">
+                        <div class="security-badge-icon">✓</div>
+                        <span>Verified Safe</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery section" id="gallery">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Gallery</span>
+                <h2 class="section-title">Take a <span>Virtual Tour</span></h2>
+                <p class="section-subtitle">Explore our beautiful spaces and facilities through our gallery</p>
+            </div>
+
+            <div class="gallery-grid">
+                <div class="gallery-item" onclick="openLightbox(0)">
+                    Main Entrance
+                    <div class="gallery-overlay">🔍</div>
+                </div>
+                <div class="gallery-item" onclick="openLightbox(1)">
+                    Room Interior
+                    <div class="gallery-overlay">🔍</div>
+                </div>
+                <div class="gallery-item" onclick="openLightbox(2)">
+                    Common Area
+                    <div class="gallery-overlay">🔍</div>
+                </div>
+                <div class="gallery-item" onclick="openLightbox(3)">
+                    Kitchen
+                    <div class="gallery-overlay">🔍</div>
+                </div>
+                <div class="gallery-item" onclick="openLightbox(4)">
+                    Washroom
+                    <div class="gallery-overlay">🔍</div>
+                </div>
+                <div class="gallery-item" onclick="openLightbox(5)">
+                    Garden Area
+                    <div class="gallery-overlay">🔍</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox">
+        <span class="lightbox-close" onclick="closeLightbox()">&times;</span>
+        <span class="lightbox-nav lightbox-prev" onclick="prevImage()">&#10094;</span>
+        <div class="lightbox-content" id="lightboxContent">Image</div>
+        <span class="lightbox-nav lightbox-next" onclick="nextImage()">&#10095;</span>
+    </div>
+
+    <!-- Location Section -->
+    <section class="location section" id="location">
+        <div class="container">
+            <div class="location-content">
+                <div class="location-info">
+                    <span class="section-badge">Location</span>
+                    <h2>Find Us <span>Easily</span></h2>
+                    <p>Conveniently located in a peaceful residential area with easy access to main roads, colleges, and offices.</p>
+                    
+                    <div class="location-details">
+                        <div class="location-detail">
+                            <div class="location-detail-icon">📍</div>
+                            <div>
+                                <h4>Address</h4>
+                                <p>123, Green Valley Road, Near City Mall, Bangalore - 560001</p>
+                            </div>
+                        </div>
+                        <div class="location-detail">
+                            <div class="location-detail-icon">📞</div>
+                            <div>
+                                <h4>Phone</h4>
+                                <p>+91 98765 43210</p>
+                            </div>
+                        </div>
+                        <div class="location-detail">
+                            <div class="location-detail-icon">✉️</div>
+                            <div>
+                                <h4>Email</h4>
+                                <p>contact@anuladiespg.com</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="nearby-places">
+                        <h4>Nearby Places</h4>
+                        <div class="nearby-grid">
+                            <div class="nearby-item">
+                                <span>🎓</span>
+                                <span>City College - 0.5 km</span>
+                            </div>
+                            <div class="nearby-item">
+                                <span>🏥</span>
+                                <span>Metro Hospital - 1 km</span>
+                            </div>
+                            <div class="nearby-item">
+                                <span>🛒</span>
+                                <span>City Mall - 0.8 km</span>
+                            </div>
+                            <div class="nearby-item">
+                                <span>🚌</span>
+                                <span>Bus Stand - 0.3 km</span>
+                            </div>
+                            <div class="nearby-item">
+                                <span>🚇</span>
+                                <span>Metro Station - 1.2 km</span>
+                            </div>
+                            <div class="nearby-item">
+                                <span>🏢</span>
+                                <span>Tech Park - 2 km</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="location-map">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3888.0099836453747!2d77.5945627!3d12.9715987!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae1670c9b44e6d%3A0xf8dfc3e8517e4fe0!2sBengaluru%2C%20Karnataka!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin"
+                        allowfullscreen=""
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact section" id="contact">
+        <div class="container">
+            <div class="contact-content">
+                <div class="contact-info">
+                    <span class="section-badge">Contact Us</span>
+                    <h2>Get in <span>Touch</span></h2>
+                    <p>Have questions? We'd love to hear from you. Reach out and we'll respond as soon as possible.</p>
+                    
+                    <div class="contact-methods">
+                        <a href="tel:+919876543210" class="contact-method">
+                            <div class="contact-method-icon">📞</div>
+                            <div>
+                                <h4>Call Us</h4>
+                                <p>+91 98765 43210</p>
+                            </div>
+                        </a>
+                        <a href="mailto:contact@anuladiespg.com" class="contact-method">
+                            <div class="contact-method-icon">✉️</div>
+                            <div>
+                                <h4>Email Us</h4>
+                                <p>contact@anuladiespg.com</p>
+                            </div>
+                        </a>
+                        <a href="https://wa.me/919876543210" class="contact-method">
+                            <div class="contact-method-icon">💬</div>
+                            <div>
+                                <h4>WhatsApp</h4>
+                                <p>+91 98765 43210</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="contact-form-wrapper">
+                    <h3>Send us a Message</h3>
+                    <div class="form-success" id="formSuccess">
+                        ✓ Thank you! Your message has been sent successfully. We'll get back to you soon.
+                    </div>
+                    <form id="contactForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="name">Full Name *</label>
+                                <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+                                <div class="form-error" id="nameError">Please enter your name</div>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email Address *</label>
+                                <input type="email" id="email" name="email" placeholder="Enter your email" required>
+                                <div class="form-error" id="emailError">Please enter a valid email</div>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="phone">Phone Number *</label>
+                                <input type="tel" id="phone" name="phone" placeholder="Enter your phone number" required>
+                                <div class="form-error" id="phoneError">Please enter a valid phone number</div>
+                            </div>
+                            <div class="form-group">
+                                <label for="roomType">Preferred Room Type *</label>
+                                <select id="roomType" name="roomType" required>
+                                    <option value="">Select room type</option>
+                                    <option value="1-sharing">1-Sharing (Single)</option>
+                                    <option value="2-sharing">2-Sharing (Double)</option>
+                                    <option value="3-sharing">3-Sharing (Triple)</option>
+                                    <option value="4-sharing">4-Sharing (Four)</option>
+                                </select>
+                                <div class="form-error" id="roomError">Please select a room type</div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Your Message</label>
+                            <textarea id="message" name="message" placeholder="Tell us about your requirements..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <a href="#" class="logo">
+                        <div class="logo-icon">A</div>
+                        <div class="logo-text">Anu<span>LadiesPG</span></div>
+                    </a>
+                    <p>Safe, Secure & Comfortable Ladies PG accommodation for students and working women.</p>
+                    <div class="footer-social">
+                        <a href="#">📘</a>
+                        <a href="#">📸</a>
+                        <a href="#">🐦</a>
+                        <a href="#">💼</a>
+                    </div>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#rooms">Rooms</a></li>
+                        <li><a href="#amenities">Amenities</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="#security">Security</a></li>
+                        <li><a href="#gallery">Gallery</a></li>
+                        <li><a href="#location">Location</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Contact Info</h4>
+                    <ul>
+                        <li>📍 123, Green Valley Road</li>
+                        <li>📞 +91 98765 43210</li>
+                        <li>✉️ contact@anuladiespg.com</li>
+                        <li>⏰ Open 24/7</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>© 2024 AnuLadiesPG. All rights reserved.</p>
+                <p>Designed with ❤️ for Women's Safety</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ========== Header Scroll Effect ==========
+        const header = document.getElementById('header');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // ========== Mobile Menu Toggle ==========
+        const hamburger = document.getElementById('hamburger');
+        const mobileNav = document.getElementById('mobileNav');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            mobileNav.classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking a link
+        const mobileLinks = mobileNav.querySelectorAll('.nav-link');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                mobileNav.classList.remove('active');
+            });
+        });
+
+        // ========== Smooth Scrolling ==========
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const headerHeight = header.offsetHeight;
+                    const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - headerHeight;
+                    
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // ========== Gallery Lightbox ==========
+        const galleryImages = [
+            'Main Entrance',
+            'Room Interior',
+            'Common Area',
+            'Kitchen',
+            'Washroom',
+            'Garden Area'
+        ];
+        
+        let currentImageIndex = 0;
+        const lightbox = document.getElementById('lightbox');
+        const lightboxContent = document.getElementById('lightboxContent');
+
+        function openLightbox(index) {
+            currentImageIndex = index;
+            lightboxContent.textContent = galleryImages[index];
+            lightbox.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            lightbox.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        function prevImage() {
+            currentImageIndex = (currentImageIndex - 1 + galleryImages.length) % galleryImages.length;
+            lightboxContent.textContent = galleryImages[currentImageIndex];
+        }
+
+        function nextImage() {
+            currentImageIndex = (currentImageIndex + 1) % galleryImages.length;
+            lightboxContent.textContent = galleryImages[currentImageIndex];
+        }
+
+        // Close lightbox on escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeLightbox();
+            if (e.key === 'ArrowLeft') prevImage();
+            if (e.key === 'ArrowRight') nextImage();
+        });
+
+        // Close lightbox when clicking outside
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) closeLightbox();
+        });
+
+        // ========== Contact Form Validation ==========
+        const contactForm = document.getElementById('contactForm');
+        const formSuccess = document.getElementById('formSuccess');
+
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            let isValid = true;
+
+            // Get form fields
+            const name = document.getElementById('name');
+            const email = document.getElementById('email');
+            const phone = document.getElementById('phone');
+            const roomType = document.getElementById('roomType');
+
+            // Reset errors
+            document.querySelectorAll('.form-error').forEach(error => {
+                error.style.display = 'none';
+            });
+
+            // Validate Name
+            if (!name.value.trim()) {
+                document.getElementById('nameError').style.display = 'block';
+                isValid = false;
+            }
+
+            // Validate Email
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email.value)) {
+                document.getElementById('emailError').style.display = 'block';
+                isValid = false;
+            }
+
+            // Validate Phone
+            const phoneRegex = /^[0-9]{10}$/;
+            if (!phoneRegex.test(phone.value.replace(/\D/g, ''))) {
+                document.getElementById('phoneError').style.display = 'block';
+                isValid = false;
+            }
+
+            // Validate Room Type
+            if (!roomType.value) {
+                document.getElementById('roomError').style.display = 'block';
+                isValid = false;
+            }
+
+            if (isValid) {
+                // Show success message
+                formSuccess.style.display = 'flex';
+                contactForm.reset();
+                
+                // Hide success message after 5 seconds
+                setTimeout(() => {
+                    formSuccess.style.display = 'none';
+                }, 5000);
+            }
+        });
+
+        // ========== Intersection Observer for Animations ==========
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-fade-in');
+                }
+            });
+        }, observerOptions);
+
+        // Observe sections for animation
+        document.querySelectorAll('.section').forEach(section => {
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
